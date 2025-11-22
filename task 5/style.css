@@ -1,0 +1,178 @@
+/* --- 1. General Styles and Header --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    color: #333;
+    overflow-x: hidden; /* Prevent horizontal scroll when cart is open */
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#view-cart-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+#view-cart-btn:hover {
+    background-color: #c0392b;
+}
+
+/* --- 2. Product Grid Layout (Responsive) --- */
+.product-grid {
+    padding: 30px;
+    display: grid;
+    gap: 20px;
+    /* Responsive Grid: Changes column count based on screen size */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* Optimization: Use lazy loading in your final HTML when using many images */
+}
+
+.card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    color: #2c3e50;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.card-content p.price {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #27ae60;
+    margin: 10px 0;
+}
+
+.card-content button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: auto; /* Push button to the bottom */
+    transition: background-color 0.3s;
+}
+
+.card-content button:hover {
+    background-color: #2980b9;
+}
+
+/* --- 3. Shopping Cart Sidebar --- */
+#cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100%;
+    background-color: #ecf0f1;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(350px); /* Initially off-screen */
+    transition: transform 0.3s ease-in-out;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+}
+
+#cart-sidebar.visible {
+    transform: translateX(0); /* Slide in */
+}
+
+#cart-items {
+    list-style: none;
+    padding: 0;
+    overflow-y: auto; /* Allow scrolling for many items */
+    flex-grow: 1;
+}
+
+#cart-items li {
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remove-item-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+
+.cart-summary {
+    border-top: 1px solid #bdc3c7;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+#checkout-btn {
+    width: 100%;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#close-cart-btn {
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    text-align: right;
+    margin-top: 10px;
+    font-size: 1em;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini E-commerce - Capstone Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tech Hub Mart</h1>
+        <button id="view-cart-btn">🛒 View Cart (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <main>
+        <section id="product-list" class="product-grid">
+            </section>
+
+        <aside id="cart-sidebar" class="hidden">
+            <h2>Your Cart</h2>
+            <ul id="cart-items">
+                </ul>
+            <div class="cart-summary">
+                <p>Total: $<span id="cart-total">0.00</span></p>
+                <button id="checkout-btn">Proceed to Checkout</button>
+            </div>
+            <button id="close-cart-btn">Close Cart</button>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Capstone E-commerce Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
